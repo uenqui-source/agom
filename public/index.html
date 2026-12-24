@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teach Me Agom</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120E0B;--pn:#1A1410;--bd:#2D241C;--tx:#E6DDCE;--mu:#8D8071;--ac:#D89B45;--ok:#7FBF86;--no:#E0604F;--hd:#F3ECDF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h1{font:600 32px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--hd);margin:0}
+h2{font:600 24px/1.2 "Cormorant Garamond",serif;color:var(--hd);margin:20px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sub{color:var(--mu);margin:2px 0 14px;font-size:14px}
+nav{display:flex;border-bottom:1px solid var(--bd);margin-bottom:16px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:700;color:var(--mu);cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--hd);border-bottom-color:var(--ac)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.link,.pri{border:1px solid var(--bd);background:var(--pn);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+.pri{background:var(--ac);border-color:var(--ac);color:#120E0B;font-weight:700;padding:11px 18px;font-size:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:var(--mu);font-size:14px;flex-wrap:wrap}
+.hint{color:var(--mu);font-size:14px}
+.box{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+#log{display:flex;flex-direction:column;gap:14px;margin-bottom:12px}
+.u{align-self:flex-end;background:var(--bd);border-radius:14px 14px 2px 14px;padding:9px 14px;max-width:85%}
+.mc{background:var(--pn);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.sec{padding:14px 18px;border-top:1px solid var(--bd)}.sec:first-child{border-top:0}
+.lab{color:var(--mu);font-size:13px;margin-bottom:4px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.sent{font:600 27px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--hd)}
+.trn{opacity:.62;margin-top:2px}
+.it{margin:10px 0}.ith{font-size:16px}
+.wr{color:var(--no);text-decoration:line-through}.rt{color:var(--ok);font-weight:700}.tg{color:var(--ac);font-size:13px}
+.tip2{color:var(--ac);font-size:14px}
+.cok{color:var(--ok);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.wd{cursor:pointer;border-bottom:1px dotted var(--ac)}
+.wd.wb{display:inline-flex;flex-direction:column;align-items:center;margin:0 6px 6px 0;border:0}
+.wd.wb i{font:400 13px/1.2 "DM Sans",sans-serif;color:var(--ac);font-style:normal}
+#sendrow{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0}
+input[type=text],input[type=search],input[type=number],input[type=date],textarea,select{flex:1;width:100%;padding:11px;border:1px solid var(--bd);border-radius:8px;background:var(--pn);color:var(--tx);font:inherit}
+select.sm{width:auto;flex:none;padding:7px 10px}
+#tip{position:fixed;z-index:20;width:250px;background:var(--pn);border:1px solid var(--ac);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px #000a}
+#tip .tw{font:600 22px "Cormorant Garamond",serif;color:var(--hd)}#tip .tr{color:var(--ac);font-weight:700}#tip .tn{color:var(--mu);font-size:14px;margin:4px 0 8px}
+.card{width:100%;min-height:230px;background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;cursor:pointer}
+.big{font:600 40px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--hd);overflow-wrap:anywhere}.big.p{font:700 26px/1.3 "DM Sans",sans-serif}
+.rd{color:var(--ac);font-size:18px;font-weight:700}
+.ex{border-top:1px solid var(--bd);margin-top:8px;padding-top:8px;width:100%}.ex .r{font:600 21px/1.4 "Cormorant Garamond",serif;color:var(--hd)}
+.act{display:flex;gap:10px;margin-top:12px}
+.act button{flex:1;padding:14px;border-radius:10px;border:2px solid var(--bd);background:var(--pn);cursor:pointer;font-weight:700;font-size:17px}
+.act .ok{background:var(--ok);border-color:var(--ok);color:#120E0B}.act .no{border-color:var(--no);color:var(--no)}.act .fl{background:var(--ac);border-color:var(--ac);color:#120E0B}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--pn);border:1px solid var(--bd)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top;font-size:15px}th{color:var(--mu);font-size:13px}
+td.r{font:600 20px "Cormorant Garamond",serif;color:var(--hd);white-space:nowrap;cursor:pointer}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bd);margin-right:6px}.dot.m{background:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font:600 38px/1.1 "Cormorant Garamond",serif;color:var(--ac)}
+.track{height:10px;background:var(--bd);border-radius:5px;overflow:hidden;margin:6px 0}.track i{display:block;height:100%;background:var(--ok)}
+.card{-webkit-user-select:text;user-select:text}.warn{margin-top:8px;padding:8px 12px;border-left:3px solid var(--ac);background:#2a1f12;border-radius:6px;font-size:14px}
+#selbtn{position:fixed;z-index:30;padding:8px 14px;font-size:14px;box-shadow:0 6px 24px #000a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div><h1 id="h1"></h1><p class="sub" id="dayinfo"></p></div>
+<select id="lang" class="sm" aria-label="Idioma que você estuda"><option value="es">Estudar espanhol</option><option value="en">Estudar inglês</option><option value="ru">Estudar russo</option></select></div>
+<nav><button data-t="chat" aria-selected="true">Conversar</button><button data-t="fc" aria-selected="false">Flashcards</button><button data-t="col" aria-selected="false">Colinha</button><button data-t="txt" aria-selected="false">Textos</button><button data-t="prog" aria-selected="false">Progresso</button></nav>
+
+<section id="s-chat">
+<div class="bar"><select id="sc" class="sm" aria-label="Cenário"><option value="free">Conversa livre</option><option value="ome">Chat de vídeo aleatório</option></select><label><input type="checkbox" id="wbw"> Palavra por palavra</label><label><input type="checkbox" id="light"> Modo leve</label><button class="link" id="newchat">Nova conversa</button></div>
+<div id="log"></div>
+<div id="sendrow"><input type="text" id="inp" aria-label="Sua mensagem"><button class="link" id="mic" hidden>🎤 Falar</button><button class="pri" id="send">Enviar</button></div>
+<p class="hint" id="msg"></p>
+</section>
+<section id="s-fc" hidden><div id="fc"></div></section>
+<section id="s-col" hidden>
+<input type="search" id="q" placeholder="Buscar na colinha" aria-label="Buscar" style="margin-bottom:10px">
+<div class="wrap"><table><thead><tr><th>Palavra</th><th>Tradução</th><th>Frase</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section id="s-txt" hidden><div class="bar"><select id="lv" class="sm" aria-label="Nível"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select><button class="pri" id="gen">Novo texto</button></div><p class="hint" id="tmsg"></p><div id="txt"></div></section>
+<section id="s-prog" hidden><div id="prog"></div></section>
+</main>
+<div id="tip" hidden></div>
+<button id="selbtn" class="pri" hidden>🔊 Ouvir seleção</button>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const nz=s=>(s||"").toLowerCase().replace(/’/g,"'").trim();
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return ymd(d);};
+const diffDays=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+const WRE=/([\p{L}\p{M}'’]+)/u;
+const wset=s=>new Set(nz(s).split(/[^\p{L}\p{M}']+/u).filter(Boolean));
+
+const ES_CORE=`hola|oi, olá
+adiós|tchau
+por favor|por favor
+gracias|obrigado, obrigada
+de nada|de nada
+perdona|desculpa (informal)
+lo siento|sinto muito
+sí|sim
+no|não
+vale|beleza, ok (muito usado na Espanha)|Vale, nos vemos luego.|Beleza, a gente se vê depois.
+claro|claro, com certeza
+quizás|talvez
+¿qué tal?|e aí, tudo bem?|Hola, ¿qué tal?|Oi, e aí?
+¿cómo estás?|como você está?
+mucho gusto|prazer em conhecer
+me llamo|meu nome é|Me llamo Carlos.|Meu nome é Carlos.
+soy de|sou de|Soy de Brasil.|Sou do Brasil.
+tengo|eu tenho
+quiero|eu quero
+puedo|eu posso
+necesito|eu preciso
+me gusta|eu gosto, gosto disso|Me gusta el fútbol.|Eu gosto de futebol.
+no entiendo|não entendo
+más despacio|mais devagar|Más despacio, por favor.|Mais devagar, por favor.
+otra vez|de novo
+¿cómo se dice…?|como se diz…?
+¿qué significa…?|o que significa…?
+no sé|não sei
+creo que|acho que
+también|também
+pero|mas
+porque|porque
+y|e
+o|ou
+muy|muito (antes de adjetivo)
+mucho|muito, muita
+poco|pouco
+más|mais
+menos|menos
+aquí|aqui
+allí|lá
+ahora|agora
+hoy|hoje
+mañana|amanhã, manhã
+ayer|ontem
+siempre|sempre
+nunca|nunca
+a veces|às vezes
+ya|já
+todavía|ainda
+bien|bem
+mal|mal
+bueno|bom
+nuevo|novo
+ser|ser
+estar|estar|Estoy cansado.|Estou cansado.
+tener|ter
+hacer|fazer
+ir|ir|Voy al gimnasio.|Vou à academia.
+poder|poder
+querer|querer
+saber|saber
+decir|dizer
+ver|ver
+venir|vir
+hablar|falar
+entender|entender
+trabajar|trabalhar
+vivir|morar, viver
+comer|comer
+qué|o que
+quién|quem
+dónde|onde
+cuándo|quando
+cómo|como
+por qué|por quê
+cuánto|quanto
+casa|casa
+amigo|amigo
+trabajo|trabalho
+tiempo|tempo
+día|dia
+noche|noite
+gente|gente, pessoas
+cosa|coisa
+vez|vez
+tío|cara, mano (gíria)|¿Qué pasa, tío?|E aí, cara?
+tía|mina, garota (gíria)|Esa tía es muy maja.|Aquela garota é muito simpática.
+chaval|moleque, garoto (gíria)
+guay|legal, massa (gíria)|¡Qué guay!|Que legal!
+mola|é legal, curto (gíria)|Me mola esta canción.|Eu curto essa música.
+flipar|pirar, ficar chocado (gíria)|¡Flipo!|Estou chocado!
+currar|trabalhar (gíria)|Hoy curro hasta tarde.|Hoje trabalho até tarde.
+en plan|tipo (muleta de fala)|Estaba, en plan, muy cansado.|Eu estava, tipo, muito cansado.
+quedar|marcar de se ver|¿Quedamos mañana?|A gente se vê amanhã?
+ligar|paquerar, ficar com alguém|Ayer ligó con una chica.|Ontem ele ficou com uma garota.
+ligue|paquera, ficante
+guapo|bonito, gato|Eres muy guapo.|Você é muito bonito.
+guapa|bonita, linda|Eres muy guapa.|Você é muito linda.
+majo|simpático, gente boa (gíria)|Es muy majo.|Ele é muito gente boa.
+¡venga!|bora!, vamos lá!|¡Venga, vamos!|Bora, vamos!
+¡anda!|nossa!, caramba!|¡Anda, qué casualidad!|Nossa, que coincidência!
+ni idea|nem ideia
+me da igual|tanto faz
+de verdad|de verdade
+en serio|a sério, sério?
+¡qué fuerte!|nossa, que loucura!
+joder|porra, caramba (vulgar, muito comum)|¡Joder, qué calor!|Porra, que calor!
+hostia|caralho, nossa (vulgar)|¡Hostia, qué bueno!|Caralho, que bom!
+mierda|merda (vulgar)
+coño|porra, caralho (vulgar)
+cabrón|babaca (vulgar; entre amigos pode ser carinhoso)
+gilipollas|idiota, babaca (vulgar)
+¿quedamos?|vamos nos ver?|¿Quedamos este finde?|Vamos nos ver neste fim de semana?
+me caes bien|gosto de você (como pessoa)|Me caes muy bien.|Gosto muito de você.
+me encantas|você me encanta
+¿tienes novio?|você tem namorado?
+¿cómo te llamas?|como você se chama?
+¿de dónde eres?|de onde você é?
+¿cuántos años tienes?|quantos anos você tem?
+¿a qué te dedicas?|o que você faz da vida?
+soy peluquero|sou cabeleireiro
+¿me pasas tu Instagram?|me passa seu Instagram?
+peluquería|salão de cabeleireiro
+corte|corte
+tinte|tintura, coloração
+mechas|mechas
+flequillo|franja
+pelo|cabelo
+tijeras|tesoura
+secador|secador`;
+const EN_CORE=`hello|olá, oi
+thanks|obrigado
+please|por favor
+sorry|desculpa
+yes|sim
+no|não
+I want|eu quero
+I need|eu preciso
+I have|eu tenho
+I can|eu posso, eu consigo
+I like|eu gosto
+I don’t know|eu não sei
+I don’t understand|eu não entendo
+can you repeat that?|você pode repetir?
+how are you?|como você está?
+what’s up?|e aí?, qual é a boa?
+nice to meet you|prazer em conhecer
+where|onde
+when|quando
+why|por que
+how much|quanto
+who|quem
+what|o que
+because|porque
+but|mas
+and|e
+or|ou
+very|muito
+a lot|muito, bastante
+a little|um pouco
+now|agora
+today|hoje
+tomorrow|amanhã
+yesterday|ontem
+always|sempre
+never|nunca
+maybe|talvez
+of course|claro, com certeza
+I think|eu acho
+you know|sabe, tá ligado|It’s, you know, kind of hard.|É, sabe, meio difícil.
+kind of|meio, tipo|It’s kind of cool.|É meio legal.
+actually|na verdade
+really|mesmo, realmente
+awesome|incrível, massa (gíria)|That’s awesome!|Que massa!
+dude|cara, mano (gíria)|What’s up, dude?|E aí, mano?
+gonna|vou (informal de going to)|I’m gonna go.|Eu vou indo.
+wanna|quero (informal de want to)|I wanna learn.|Quero aprender.
+cool|legal
+no way|sem chance, não acredito
+for real|sério, de verdade
+hang out|sair, passar um tempo juntos|Let’s hang out.|Vamos sair juntos.
+no worries|sem problemas
+let’s go|vamos lá`;
+const REG={
+ ru:"Speak natural everyday spoken Russian, informal ты, with common colloquial expressions and slang (ладно, давай, круто, короче, блин), mild only. Always fill s with the pronunciation in Portuguese-friendly spelling, stressed syllable in capitals.",
+ es:"Speak natural, everyday spoken Spanish from Spain, the way young people really talk: informal tú, slang and fillers (tío/tía, vale, guay, mola, en plan, flipar, joder, hostia and similar), including mild swearing when it is natural, so the student is never lost talking to young Spaniards.",
+ en:"Speak casual street-style American English the way young guys from the hood talk, mixed with the basic everyday English a beginner needs: slang like what's good, bro, bet, no cap, lit, fire, finna, ain't, y'all, mad (meaning very), deadass. Keep the base vocabulary simple, mild swearing is fine when natural, never use slurs, and always explain slang in the word note."};
+const SCN={
+ ru:{free:"Topic: friendly small talk.",ome:"Scenario: the student just matched with you on a random video chat. You are a friendly guy about his age from Russia. Speak clearly and simply. Ask simple questions."},
+ es:{free:"Topic: friendly small talk.",ome:"Scenario: the student just matched with you on a random video chat. You are a friendly guy about his age from Spain who wants to help him become fluent. Speak clearly, a little slowly and easy to understand. Ask simple questions.",
+date:"Scenario: you are a young woman from Spain chatting for the first time with the student, a man her age.",salon:"Scenario: you are a customer in a hair salon in Spain and the student is the hairdresser. Use hair vocabulary (corte, tinte, mechas, flequillo).",jesus:"Scenario: a calm moment of conversation and prayer with Jesus."},
+ en:{free:"Topic: friendly small talk.",ome:"Scenario: the student just matched with you on a random video chat. You are a friendly guy about his age from the US who wants to help him become fluent. Speak clearly, a little slowly and easy to understand. Ask simple questions.",date:"Scenario: you are a young woman from the US chatting for the first time with the student, a man her age.",salon:"Scenario: you are a customer in a hair salon in the US and the student is the hairdresser. Use hair vocabulary.",jesus:"Scenario: a calm moment of conversation and prayer with Jesus."}};
+const RU_CORE=`привет|oi, olá
+пока|tchau
+да|sim
+нет|não
+спасибо|obrigado
+пожалуйста|por favor, de nada
+извините|desculpe
+хорошо|bem, bom
+плохо|mal
+я|eu
+ты|você
+он|ele
+она|ela
+мы|nós
+что|o que
+кто|quem
+где|onde
+когда|quando
+почему|por que
+как|como
+сколько|quanto
+дом|casa
+работа|trabalho
+друг|amigo
+семья|família
+вода|água
+еда|comida
+сегодня|hoje
+завтра|amanhã
+вчера|ontem
+сейчас|agora
+хочу|quero
+могу|posso
+знаю|sei
+понимаю|entendo
+люблю|amo, gosto muito
+идти|ir (a pé)
+делать|fazer
+говорить|falar
+очень|muito
+большой|grande
+маленький|pequeno
+новый|novo
+деньги|dinheiro
+время|tempo`;
+const LG={
+ ru:{nm:"Русский",pt:"russo",en:"Russian",tts:"ru-RU",tip:"Dica do russo falado",core:RU_CORE,goal:1000},
+ es:{nm:"Español",pt:"espanhol",en:"Spanish",tts:"es-ES",tip:"Dica da Espanha",core:ES_CORE,goal:1000},
+ en:{nm:"English",pt:"inglês",en:"English",tts:"en-US",tip:"Dica do inglês falado",core:EN_CORE,goal:1000}};
+
+let LANG="es";
+try{const l=localStorage.getItem("agom-lang");if(l&&LG[l])LANG=l;}catch(e){}
+const T=()=>LG[LANG];
+const def=()=>({start:today(),words:{},seen:{},errs:[],log:{},chat:[],goal:1000,n:0,sc:"free",coreV:0});
+let S=def();
+const KEY=()=>"agom-"+LANG+"-v1";
+const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(S));}catch(e){}};
+const lg=d=>S.log[d]||(S.log[d]={seen:0,learned:0});
+function load(){
+ S=def();
+ try{const r=localStorage.getItem(KEY());if(r)S=Object.assign(def(),JSON.parse(r));}catch(e){}
+ if(!["free","ome"].includes(S.sc))S.sc="free";
+ seed();
+}
+function seed(){
+ if(S.coreV!==2){
+  Object.values(S.words).filter(w=>w.core&&!w.st&&!w.learned).forEach(w=>{delete S.words[w.id];});
+  S.coreV=2;
+ }
+ save();
+}
+
+/* áudio */
+let voice=null;
+function loadVoice(){try{speechSynthesis.getVoices();}catch(e){}}
+const FEM=/female|mujer|femenin|m[oó]nica|helena|laura|luc[ií]a|paulina|marisol|sabina|zira|samantha|karen|victoria|susan|jenny|aria|emma|sonia|libby|catherine|google espa|google us english/i;
+const MAL=/\bmale\b|jorge|diego|pablo|enrique|david|mark|guy|ryan|alex|daniel|george|thomas|ruben/i;
+function pickVoice(g){
+ let v=[];try{v=speechSynthesis.getVoices();}catch(e){}
+ const p=T().tts.slice(0,2),l=v.filter(x=>x.lang.replace("_","-")===T().tts),a=l.length?l:v.filter(x=>x.lang.toLowerCase().startsWith(p));
+ if(g==="f"){const f=a.find(x=>FEM.test(x.name));if(f)return{v:f,hit:1};}
+ if(g==="m"){const f=a.find(x=>MAL.test(x.name)&&!FEM.test(x.name));if(f)return{v:f,hit:1};}
+ return{v:a[0]||null,hit:0};
+}
+try{speechSynthesis.onvoiceschanged=loadVoice;}catch(e){}
+function say(text,rate,g){
+ if(!("speechSynthesis" in window)){$("msg").textContent="Este navegador não tem voz sintética.";return;}
+ loadVoice();
+ const pk=pickVoice(g);voice=pk.v;const u=new SpeechSynthesisUtterance(text||"");u.lang=T().tts;if(voice)u.voice=voice;u.rate=rate;u.pitch=pk.hit||!g?1:(g==="f"?1.3:0.85);
+ $("msg").textContent=voice?"":"Não achei uma voz em "+T().pt+" neste aparelho. Instale uma nas configurações de voz do sistema.";
+ speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+const GEN=()=>S.sc==="date"?"f":"m";
+function audioBtns(text,g){
+ const a=el("button","link","🔊 Ouvir"),b=el("button","link","🐢 Devagar");
+ a.onclick=()=>say(text,0.9,g);b.onclick=()=>say(text,0.55,g);return [a,b];
+}
+
+/* abas */
+let curTab="chat";
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){
+ curTab=t;
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+ ["chat","fc","col","txt","prog"].forEach(k=>$("s-"+k).hidden=k!==t);
+ $("tip").hidden=true;
+ if(t==="chat")drawChat();if(t==="fc")drawFC();if(t==="col")rows();if(t==="prog")drawProg();if(t==="txt")drawTxt();
+ head();
+}
+function head(){
+ const n=Math.max(diffDays(S.start,today())+1,1);
+ $("h1").textContent="Teach Me Agom";
+ $("lang").value=LANG;$("light").checked=!!S.light;
+ $("inp").placeholder="Escreva em "+T().pt+", em português ou misturando";
+ $("dayinfo").textContent="Dia "+n+" · "+Object.values(S.words).filter(w=>w.learned).length+" palavras aprendidas";
+}
+$("lang").onchange=()=>{
+ LANG=$("lang").value;try{localStorage.setItem("agom-lang",LANG);}catch(e){}
+ R=null;load();tab(curTab);
+};
+
+/* dicas de palavra */
+let tipT;
+function showTip(a,x){
+ clearTimeout(tipT);const t=$("tip");t.innerHTML="";
+ t.append(el("div","tw",x.b||x.w));if(x.s)t.append(el("div","tr",x.s));
+ t.append(el("div",null,x.t||""),el("div","tn",x.n||""));
+ const b=el("button","link","🔊 Ouvir");b.onclick=e=>{e.stopPropagation();say(x.w||x.b,0.8);};t.append(b);
+ t.hidden=false;const r=a.getBoundingClientRect();
+ t.style.top=Math.max(8,Math.min(innerHeight-190,r.bottom+6))+"px";
+ t.style.left=Math.max(8,Math.min(innerWidth-262,r.left))+"px";
+}
+const hideTip=()=>{tipT=setTimeout(()=>{$("tip").hidden=true;},250);};
+$("tip").onmouseenter=()=>clearTimeout(tipT);$("tip").onmouseleave=hideTip;
+document.addEventListener("click",e=>{if(!e.target.closest(".wd")&&!e.target.closest("#tip"))$("tip").hidden=true;});
+
+/* conversa */
+let busy=false;
+const LIGHT=" LIGHT MODE for this call: set w to list ONLY the words that are in c.good (the student's correct words), with all fields, plus the words of r that have i 1; do NOT list other words of r. Keep each note under 8 words.";
+function weakList(){
+ const m={};
+ S.errs.slice(0,40).forEach(e=>(e.items||[]).forEach(it=>{if(!it.a||!it.b)return;const k=nz(it.b);(m[k]=m[k]||{n:0,a:it.a,b:it.b}).n++;}));
+ return Object.values(m).sort((x,y)=>y.n-x.n).map(x=>x.a+" → "+x.b);
+}
+function weakTxt(){
+ const l=weakList().slice(0,5),w=Object.values(S.words).filter(x=>!x.learned&&x.wr).slice(0,8).map(x=>x.es);
+ let t="";
+ if(l.length)t+="\nThe student's recurring mistakes (wrong → right): "+l.join("; ")+". Without saying so, steer the conversation so the student has to produce these structures again, and praise it when they get them right.";
+ if(w.length)t+="\nWords the student struggles with in flashcards: "+w.join(", ")+". Use some of them naturally in your replies.";
+ return t;
+}
+async function fetchTip(s,p,sent,ws){
+ const t=$("tip");t.innerHTML="";t.append(el("div","tw",p),el("div","tn","Carregando…"));t.hidden=false;
+ const r=s.getBoundingClientRect();t.style.top=Math.max(8,Math.min(innerHeight-190,r.bottom+6))+"px";t.style.left=Math.max(8,Math.min(innerWidth-262,r.left))+"px";
+ try{
+  const fmt=JSON.stringify({w:nz(p),b:"dictionary form",s:"only if hard for a Brazilian to pronounce, else empty",t:"Portuguese meaning here",n:"very short Portuguese note, say if slang or vulgar, max 12 words"});
+  const x=await askAI("Explain the "+T().en+" word '"+p+"' as used in this sentence: '"+sent+"'. Audience: a Brazilian Portuguese beginner. Reply with ONLY this JSON shape filled in: "+fmt);
+  ws.push(x);save();showTip(s,x);
+ }catch(e){t.innerHTML="";t.append(el("div","tn","Não consegui carregar. Toque de novo."));}
+}
+function toks(box,text,ws){
+ const wb=$("wbw").checked;
+ (text||"").split(WRE).forEach(p=>{
+  if(!p)return;
+  if(!WRE.test(p)){box.appendChild(document.createTextNode(p));return;}
+  const x=ws.find(k=>nz(k.w)===nz(p));
+  const s=el("span","wd");
+  if(wb){s.classList.add("wb");s.append(el("b",null,p),el("i",null,x?x.t:""));}else s.textContent=p;
+  if(x){s.onmouseenter=()=>showTip(s,x);s.onmouseleave=hideTip;s.onclick=()=>showTip(s,x);}else if(S.light){s.onclick=()=>fetchTip(s,p,text,ws);}
+  box.appendChild(s);
+ });
+}
+function phNote(m,sent){
+ if(!$("wbw").checked)return null;
+ const hit=(m.x||[]).filter(p=>p.p&&nz(sent).includes(nz(p.p)));
+ if(!hit.length)return null;
+ const b=el("div","warn");b.append(el("b",null,"Atenção: aqui não dá para traduzir palavra por palavra. "),document.createTextNode("Leia estas expressões no contexto: "));
+ hit.forEach((p,i)=>{b.append(el("span",null,(i?" · ":"")+p.p+" = "+p.t));});
+ return b;
+}
+function drawChat(){
+ $("sc").value=S.sc;if(S.light&&$("wbw").checked)$("msg").textContent="Modo leve: a tradução de cada palavra aparece quando você toca nela.";
+ const L=$("log");L.innerHTML="";
+ if(S.sc==="jesus")L.append(el("div","hint","Simulação feita por IA para rezar e treinar a língua. Confira as passagens na sua Bíblia."));
+ if(!inSc().length){
+  const b=el("div","box");
+  b.append(el("p",null,"O Agom é seu tutor de "+T().pt+" falado de verdade, com gírias. Ele corrige suas frases e explica cada erro. Cada palavra que você digitar certinho entra na Colinha e nos flashcards. As palavras essenciais também entram, assim que o Agom as disser."));
+  const g=el("button","pri","Começar a conversa");g.onclick=()=>send("(início da conversa)",true);
+  b.append(g);L.append(b);return;
+ }
+ inSc().forEach(m=>{
+  if(m.r==="u"){L.append(el("div","u",m.t));return;}
+  const d=el("div","mc");
+  if(m.c){
+   const s1=el("div","sec");
+   if(m.c.ok)s1.append(el("div","cok","Perfeito! Sua frase está certa."));
+   else{
+    const h=el("div","lh");h.append(el("span","lab","Fica assim"));const bt=el("span","row");bt.style.margin="0";bt.append(...audioBtns(m.c.f,GEN()));h.append(bt);
+    const f=el("div","sent");toks(f,m.c.f,m.w||[]);
+    s1.append(h,f,el("div","trn",m.c.p));const n1=phNote(m,m.c.f);if(n1)s1.append(n1);
+    d.append(s1);
+    const its=m.c.items||(m.c.y?[{e:m.c.y}]:[]);
+    if(its.length){
+     const s2=el("div","sec");s2.append(el("div","lab","Explicação"));
+     its.forEach(it=>{
+      const r=el("div","it");
+      if(it.a||it.b){const hh=el("div","ith");hh.append(el("span","wr",it.a||""),document.createTextNode(" → "),el("span","rt",it.b||""));if(it.k)hh.append(document.createTextNode(" · "),el("span","tg",it.k));r.append(hh);}
+      r.append(el("div",null,it.e||""));s2.append(r);
+     });
+     d.append(s2);
+    }
+    if(m.c.tip)d.append(el("div","sec tip2",T().tip+": "+m.c.tip));
+   }
+   if(m.c.ok)d.append(s1);
+  }
+  const s4=el("div","sec"),h4=el("div","lh");
+  const tm=m.at?" · "+new Date(m.at).toLocaleString("pt-BR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  h4.append(el("span","lab","Agom responde"+tm));const b4=el("span","row");b4.style.margin="0";b4.append(...audioBtns(m.ru,GEN()));h4.append(b4);
+  const r4=el("div","sent");toks(r4,m.ru,m.w||[]);
+  s4.append(h4,r4,el("div","trn",m.p));if(m.ref)s4.append(el("div","hint","Referência: "+m.ref));const n4=phNote(m,m.ru);if(n4)s4.append(n4);if(m.k)s4.append(el("div","tip2","Dica de fluência: "+m.k));d.append(s4);L.append(d);
+ });
+ if(busy)L.append(el("div","hint","Agom está pensando…"));
+}
+$("wbw").onchange=drawChat;
+$("sc").onchange=()=>{S.sc=$("sc").value;if(S.sc==="date")S.topic0=Math.floor(Math.random()*TOPICS.length);save();drawChat();};
+/* ===== REGRAS OBRIGATÓRIAS DO TEACH ME AGOM =====
+   Valem para QUALQUER IA ou API usada neste app. A chamada passa pelo backend (server.js). Continue enviando o texto completo de sys(), que inclui estas regras.
+   Quem editar o código (pessoa ou IA) não pode remover nem enfraquecer estas regras sem o dono do projeto pedir. */
+const RULES={
+all:"REGRAS OBRIGATÓRIAS DO DONO DO APP. Siga todas, sempre. O nome do site é Teach Me Agom. O aluno é um adulto brasileiro iniciante. Dica de fluência (k): só quando o app permitir nesta mensagem, sempre com informação nova; só repita se não houver mais nada a ensinar.",
+free:"CONVERSA LIVRE: é aqui que o aluno aprende as gírias comuns da língua. Use 1 ou 2 gírias comuns por mensagem, variando, explique cada uma em x e não repita sempre as mesmas.",
+ome:"CHAT DE VÍDEO: conversa casual e tranquila na língua alvo, sem forçar gírias. Você é um cara simpático da idade dele. Varie os assuntos."};
+RULES.text="TEXTOS: cada texto é novo e aleatório, nunca repita história, enredo, título ou texto já feito. Todos os níveis têm palavras muito usadas no dia a dia. Iniciante: frases curtas, palavras simples, pronúncia bem clara, separada em sílabas. Intermediário: pronúncia mais fluida e algumas palavras intermediárias. Avançado: pronúncia como um nativo fala, com ligações e reduções, e vocabulário mais elaborado. Explique a gramática e as colocações importantes de forma simples, em português.";
+const TOPICS=["mercado","um mal-entendido","animal de estimação","mudança de casa","festa","transporte","médico","entrevista","praia","vizinhos","celular perdido","restaurante","música","comida favorita","filmes e séries","viagens","família","animais","trabalho ou estudos","fim de semana","sonhos e planos","infância","cozinhar","esportes","livros","dias de chuva","cidade onde mora"];
+async function askAI(prompt){
+ let pw="";try{pw=localStorage.getItem("agom-senha")||"";}catch(e){}
+ for(let i=0;i<2;i++){
+  let r;try{r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json","x-app-password":encodeURIComponent(pw)},body:JSON.stringify({prompt})});}catch(e){throw{code:"offline"};}
+  if(r.status===401){pw=window.prompt("Senha do Teach Me Agom:")||"";try{localStorage.setItem("agom-senha",pw);}catch(e){}if(pw&&i===0)continue;throw{code:"auth"};}
+  if(r.status===429)throw{code:"rate_limited"};
+  if(r.status===503)throw{code:"none"};
+  if(!r.ok)throw{code:"bad"};
+  return (await r.json()).data;
+ }
+}
+const inSc=()=>S.chat.filter(m=>(m.sc||"free")===S.sc);
+function turnRules(){
+ const n=inSc().filter(m=>m.r==="a").length;
+ S.tips=S.tips||[];
+ const allow=(S.sc==="free"||S.sc==="ome")&&n%4===2;
+ let t="\n"+RULES.all+"\n"+RULES[S.sc];
+ t+=allow?"\nNesta mensagem PODE dar uma dica k. Já ensinadas (não repita): "+(S.tips.join(" | ")||"nenhuma"):"\nNesta mensagem k deve ser vazio.";
+ t+="\nSe usar c.tip, não repita estas: "+((S.ctips||[]).join(" | ")||"nenhuma");
+ if(S.sc==="date")t+="\nAssunto do momento: "+TOPICS[(Math.floor(n/3)+(S.topic0||0))%TOPICS.length]+".";
+ return {allow,t};
+}
+function sys(){
+ const n=T().en;
+ return "You are Agom, a friendly "+n+" tutor chatting with a Brazilian Portuguese speaker, a young adult beginner. "+(S.sc==="free"?REG[LANG]:S.sc==="jesus"?"Speak clear, gentle, simple "+n+(LANG==="es"?" from Spain":"")+".":"Speak casual, relaxed, everyday "+n+(LANG==="es"?" from Spain":LANG==="ru"?" from Russia":" from the US")+".")+" Keep it simple enough for a beginner (level A1, "+(S.sc==="jesus"?"up to five short sentences, which may include a short prayer).":"one or two short sentences, ending with a simple question).")+" Never search and never act as a general assistant; steer back to practicing "+n+". The student mixes Portuguese and "+n+". Set u to 'tg' if the student's message is in "+n+", 'mix' if mixed, 'pt' if only Portuguese. If u is tg or mix, correct it: c.f is the correct "+n+" sentence, c.p its Portuguese translation, and c.items lists each separate mistake as {a: what the student wrote, b: the fix, k: one of Gramática, Vocabulário, Ortografia, Interferência do português, Registro, e: a short friendly explanation in Portuguese}; if it was already correct set c.ok to true and c.items to []. Optionally set c.tip to one short cultural or slang tip in Portuguese. If u is pt, c.f is a natural everyday "+n+" version of it, c.p its translation and c.items []. Flag false friends and portuñol. In each word note, say if a word is slang or vulgar. If the message is '(início da conversa)', greet and start the scenario, with c null and u 'tg'. Also include these keys: top-level 'x' (array of {p: the expression as written, t: its Portuguese meaning}) for every idiom, phrasal verb, fixed expression or slang phrase in r or c.f whose meaning cannot be understood word by word (empty array if none); top-level 'ref' (Bible reference, only in Talk With Jesus, else empty string); top-level 'k' (one short Portuguese fluency tip about how natives really say things, for example contractions like I want a versus I wanna; empty string if none); and inside c, 'good' (array of the words the student wrote that are correct "+n+", never Portuguese words even if the spelling coincides; empty array if none). Reply with ONLY a JSON object, no markdown: {\"u\":\"tg\",\"c\":null or {\"f\":\"\",\"p\":\"\",\"items\":[{\"a\":\"\",\"b\":\"\",\"k\":\"\",\"e\":\"\"}],\"tip\":\"\",\"ok\":false},\"r\":\"your reply in "+n+"\",\"p\":\"Portuguese translation of r\",\"w\":[{\"w\":\"word as written, lowercase\",\"b\":\"dictionary form (infinitive for verbs)\",\"s\":\"only if hard for a Brazilian to pronounce, how to say it in Portuguese-friendly spelling, else empty\",\"t\":\"Portuguese meaning in this context\",\"n\":\"very short Portuguese note, max 12 words\",\"i\":0}]}. Set i to 1 for the words of r that are very common in daily life and important to memorize (they become flashcards). List in w every word of r and of c.f once each, no punctuation, no names.";
+}
+function absorbSeen(m){
+ const t=today(),ok=new Set([...wset(m.ru),...wset(m.c&&m.c.f)]);
+ const nrm=s=>" "+nz(s).replace(/[¿?¡!.,;:…"“”()]/g," ").replace(/\s+/g," ").trim()+" ";
+ const hay=[[m.ru,m.p],[m.c&&m.c.f,m.c&&m.c.p]].filter(h=>h[0]);
+ T().core.trim().split("\n").forEach(l=>{
+  const p=l.split("|"),id=nz(p[0]);if(!id||S.words[id])return;
+  const hit=hay.find(h=>nrm(h[0]).includes(nrm(p[0])));
+  const viaB=!hit&&(m.w||[]).some(x=>nz(x.b)===id&&ok.has(nz(x.w)));
+  if(!hit&&!viaB)return;
+  const h=hit||hay[0];
+  S.words[id]={id,es:p[0],s:"",pt:p[1],ex:h[0],ext:h[1]||"",n:++S.n,day:t,learned:false,wr:0,st:0,h:0,stage:0,due:null,lr:null,core:1};
+  delete S.seen[id];
+ });
+ (m.w||[]).forEach(x=>{
+  const id=nz(x.b||x.w);if(!id)return;
+  if(x.i){if(S.words[id])delete S.words[id].col;else{addW(x.b||x.w,x.t,x.s,m.ru,m.p);delete S.seen[id];}return;}
+  if(S.words[id]||S.seen[id]||!ok.has(nz(x.w)))return;
+  const cf=m.c&&m.c.f,inR=wset(m.ru).has(nz(x.w));
+  S.seen[id]={id,es:x.b||x.w,s:x.s||"",pt:x.t||"",ex:inR||!cf?m.ru:cf,ext:inR||!cf?m.p:m.c.p,n:++S.n,day:t};
+ });
+}
+function absorbTyped(text,m,hidden){
+ if(hidden||m.u==="pt"||!m.c||!m.c.f)return;
+ const t=today(),ok=wset(m.c.f),gd=Array.isArray(m.c.good)?new Set(m.c.good.map(nz)):(m.u==="tg"?null:new Set());
+ (text.match(/[\p{L}\p{M}'’]+/gu)||[]).forEach(tok=>{
+  if(!ok.has(nz(tok))||(gd&&!gd.has(nz(tok))))return;
+  const x=(m.w||[]).find(k=>nz(k.w)===nz(tok));if(!x)return;
+  const id=nz(x.b||x.w);if(!id||S.words[id])return;
+  S.words[id]={id,es:x.b||x.w,s:x.s||"",pt:x.t||"",ex:m.c.f,ext:m.c.p,n:++S.n,day:t,learned:false,wr:0,st:0,stage:0,due:null,lr:null};
+  delete S.seen[id];lg(t).seen++;
+ });
+}
+async function send(text,hidden,spoken){
+ text=(text||"").trim();if(busy||!text)return;
+ const hist=inSc().slice(-8).map(m=>m.r==="u"?"Aluno: "+m.t:"Agom: "+m.ru).join("\n");
+ if(!hidden)S.chat.push({r:"u",t:text,sc:S.sc});
+ const sc=S.sc;
+ busy=true;$("msg").textContent="";$("inp").value="";drawChat();
+ try{
+  const TR=turnRules();
+  const out=await askAI(sys()+(S.light?LIGHT:"")+"\n"+SCN[LANG][S.sc]+TR.t+weakTxt()+"\n\nConversa até agora:\n"+(hist||"(vazia)")+"\n\nNova mensagem do aluno"+(spoken?" (spoken aloud and transcribed by speech recognition; ignore punctuation and capitalization)":"")+": "+text);
+  if(!out||!out.r)throw{code:"bad"};
+  if(out.c&&!hidden)out.c.s=text;else out.c=null;
+  if(out.c&&!out.c.ok&&out.u!=="pt"&&(out.c.items||[]).length){S.errs.unshift({d:today(),s:text,f:out.c.f,items:out.c.items});S.errs=S.errs.slice(0,100);}
+  const k=TR.allow&&out.k&&out.k!==""?out.k:"";if(k)S.tips=[...S.tips,k].slice(-60);
+  if(out.c&&out.c.tip)S.ctips=[...(S.ctips||[]),out.c.tip].slice(-30);
+  S.chat.push({r:"a",sc,ref:sc==="jesus"?out.ref||"":"",at:Date.now(),c:out.c,ru:out.r,p:out.p||"",w:out.w||[],x:out.x||[],k});
+  if(S.chat.length>80)S.chat=S.chat.slice(-80);
+  absorbTyped(text,out,hidden);absorbSeen(out);save();head();
+ }catch(e){
+  const c=e&&e.code;
+  $("msg").textContent=c==="auth"?"Senha incorreta. Toque em Enviar de novo.":c==="rate_limited"?"O limite de uso foi atingido. Tente de novo mais tarde.":c==="none"?"O servidor ainda não tem uma chave de IA configurada.":c==="offline"?"Sem conexão com o servidor.":"Não consegui falar com o Agom agora. Tente enviar de novo.";
+ }
+ busy=false;drawChat();
+}
+$("send").onclick=()=>send($("inp").value);
+$("inp").onkeydown=e=>{if(e.key==="Enter")send($("inp").value);};
+let armN=false;
+$("newchat").onclick=()=>{
+ if(!armN){armN=true;$("newchat").textContent="Tem certeza? Toque de novo";setTimeout(()=>{armN=false;$("newchat").textContent="Nova conversa";},4000);return;}
+ S.chat=S.chat.filter(m=>(m.sc||"free")!==S.sc);S.topic0=Math.floor(Math.random()*TOPICS.length);save();armN=false;$("newchat").textContent="Nova conversa";drawChat();
+};
+
+/* textos */
+function addW(es,pt,pr,ex,ext,col){
+ const id=nz(es);if(!id||S.words[id])return;
+ S.words[id]={id,es,s:pr||"",pt:pt||"",ex:ex||es,ext:ext||"",n:++S.n,day:today(),learned:false,wr:0,st:0,h:0,stage:0,due:null,lr:null};
+ if(col)S.words[id].col=1;
+}
+let making=false;
+const RATE={"Iniciante":0.7,"Intermediário":0.85,"Avançado":1};
+async function genText(){
+ if(making)return;making=true;const lang=LANG,lv=$("lv").value;$("tmsg").textContent="Escrevendo um texto novo…";
+ const used=S.used||[],free=TOPICS.filter(t=>!used.slice(-20).some(u=>u.theme===t)),theme=free[Math.floor(Math.random()*free.length)];
+ try{
+  const o=await askAI(RULES.all+"\n"+RULES.text+"\nWrite a reading lesson in "+T().en+" for a Brazilian Portuguese speaker. Level: "+lv+". Theme: "+theme+". Do not repeat these earlier titles or plots: "+(used.map(u=>u.title).join(" | ")||"none")+". All explanations and translations in Brazilian Portuguese. pr is pronunciation in Portuguese-friendly spelling, matching the level. 5 sentences (Iniciante), 7 (Intermediário) or 9 (Avançado). 6 vocab items from the text, common:1 if used daily. 2 grammar notes. 3 fill items: a new sentence with ___ using a vocab word. 3 quiz questions about the meaning or use of the vocab words. a is the index of the right option. Reply with ONLY JSON: "+'{"title":"","sents":[{"t":"","pt":"","pr":""}],"vocab":[{"w":"","pt":"","pr":"","common":0}],"gram":[{"h":"","e":""}],"fill":[{"q":"","pt":"","o":["","",""],"a":0}],"quiz":[{"q":"","o":["","",""],"a":0,"why":""}]}');
+  if(lang!==LANG)throw{code:"lang"};
+  if(!o||!o.sents||!o.vocab)throw{code:"bad"};
+  o.lv=lv;S.txt=o;S.used=[...used,{title:o.title,theme}].slice(-60);
+  o.vocab.forEach(v=>{const x=o.sents.find(z=>nz(z.t).includes(nz(v.w)))||o.sents[0];addW(v.w,v.pt,v.pr,x.t,x.pt,!v.common);});
+  save();head();$("tmsg").textContent="";drawTxt();
+ }catch(e){$("tmsg").textContent=e&&e.code==="rate_limited"?"Limite de uso atingido. Tente mais tarde.":"Não consegui criar o texto. Tente de novo.";}
+ making=false;
+}
+function drawTxt(){
+ const B=$("txt"),o=S.txt;B.innerHTML="";
+ if(!o){B.append(el("p","hint","Escolha o nível e toque em Novo texto. As palavras do dia a dia vão para os flashcards e a colinha. As outras ficam só na colinha até você acertar um exercício com elas."));return;}
+ const box=t=>{const d=el("div","mc"),x=el("div","sec");x.append(el("span","lab",t));d.append(x);B.append(d);return x;};
+ const play=(t,r)=>{const b=el("button","link","🔊 Ouvir");b.onclick=()=>say(t,r);return b;};
+ const rt=RATE[o.lv]||0.85,T1=box(o.lv+" · "+o.title);
+ T1.append(play(o.sents.map(x=>x.t).join(" "),rt));
+ o.sents.forEach(x=>{const d=el("div");d.style.margin="12px 0";d.append(el("div",null,x.t),el("div","hint",x.pr),el("div","trn",x.pt),play(x.t,rt));T1.append(d);});
+ const V=box("Palavras do texto");
+ (o.vocab||[]).forEach(v=>{const d=el("div");d.append(el("div",null,v.w+" ("+v.pr+") = "+v.pt),play(v.w,rt));V.append(d);});
+ const G=box("Gramática");(o.gram||[]).forEach(g=>G.append(el("p",null,g.h+": "+g.e)));
+ const unlock=txt=>{(o.vocab||[]).forEach(v=>{const w=S.words[nz(v.w)];if(w&&nz(txt).includes(nz(v.w)))delete w.col;});save();};
+ const choose=(P,it,q,after)=>{
+  const d=el("div");d.style.margin="12px 0";d.append(el("div",null,q));
+  const r=el("p","hint","");
+  (it.o||[]).forEach((op,i)=>{const b=el("button","link",op);b.style.marginRight="14px";b.onclick=()=>{
+   if(i===it.a){r.textContent="Isso! "+(after||"");unlock(it.q+" "+op);}else r.textContent="Quase. Releia o texto e tente outra.";};d.append(b);});
+  d.append(r);P.append(d);
+ };
+ const F=box("Termine a frase");(o.fill||[]).forEach(f=>choose(F,f,f.q+"  ("+f.pt+")","Agora repita a frase em voz alta."));
+ const Q=box("Você entendeu?");(o.quiz||[]).forEach(q=>choose(Q,q,q.q,q.why));
+ const M=box("Monte a frase (toque nas palavras na ordem)"),x=o.sents[0],want=x.t.split(/\s+/),got=[];
+ const out=el("p",null,"…"),res=el("p","hint",x.pt),row=el("div");
+ want.map(w=>[Math.random(),w]).sort((a,b)=>a[0]-b[0]).forEach(([,w])=>{const b=el("button","link",w);b.style.marginRight="14px";b.onclick=()=>{
+  got.push(w);b.disabled=true;out.textContent=got.join(" ");
+  if(got.length===want.length)res.textContent=got.join(" ")===x.t.split(/\s+/).join(" ")?"Muito bem! Agora ouça e repita.":"Ainda não. Toque em Recomeçar.";};row.append(b);});
+ const again=el("button","link","Recomeçar");again.onclick=drawTxt;M.append(res,out,row,again);
+}
+$("gen").onclick=genText;
+
+/* flashcards */
+let R=null,flipped=false,dir="tg",fmode="rec";
+function buildRound(){
+ const t=today(),ws=Object.values(S.words).filter(w=>!w.col);
+ const rev=ws.filter(w=>w.learned&&w.due&&w.due<=t&&w.lr!==t);
+ const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const un=ws.filter(w=>!w.learned&&!(w.h>0)).sort((a,b)=>(b.wr-a.wr)||(a.n-b.n)).slice(0,25);
+ const cy0=ws.filter(w=>!w.learned&&w.h>0).sort((a,b)=>(b.wr-a.wr)||(a.n-b.n));
+ const cy=shuf(cy0).slice(0,un.length?Math.max(5,Math.ceil(un.length*0.4)):cy0.length);
+ R={q:[...rev.map(w=>({id:w.id,mode:"rev"})),...shuf([...un.map(w=>({id:w.id,mode:"new"})),...cy.map(w=>({id:w.id,mode:"carry"}))])],w:[],done:0,cur:null};
+ R.total=R.q.length;next();
+}
+function next(){R.cur=R.q.shift()||R.w.shift()||null;flipped=false;drawFC();}
+function finish(it,w){
+ const t=today();w.lr=t;
+ if(it.mode==="rev"){
+  if(it.bad){w.stage=0;w.due=addDays(t,1);}
+  else{w.due=w.stage<3?addDays(t,[2,4,8][w.stage]):null;w.stage++;}
+ }else{w.h=it.first?(w.h||0)+1:1;if(w.h>=3){w.learned=true;w.stage=0;w.due=addDays(t,1);w.wr=0;lg(t).learned++;}}
+}
+function ans(ok){
+ const it=R.cur,w=S.words[it.id];
+ if(it.retry){if(ok){it.rs++;if(it.rs>=3){it.first=false;finish(it,w);R.done++;}else R.w.push(it);}else{it.rs=0;R.w.push(it);}}else if(ok){it.first=true;finish(it,w);R.done++;}
+ else{it.retry=true;it.rs=0;it.bad=true;if(it.mode!=="rev")w.wr=1;R.w.push(it);}
+ save();head();next();
+}
+function modeSel(){
+ const s=el("select","sm");[["rec","Reconhecer (virar a carta)"],["ouv","Ouvir e escrever"],["dig","Traduzir digitando"]].forEach(x=>{const o=el("option",null,x[1]);o.value=x[0];s.append(o);});
+ s.value=fmode;s.onchange=()=>{fmode=s.value;flipped=false;drawFC();};return s;
+}
+const cmp=s=>nz(s).replace(/[¿?¡!.,;:…"“”()]/g,"").replace(/\s+/g," ").trim();
+const noAcc=s=>cmp(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function drawProd(B,it,w){
+ const bar=el("div","bar");
+ bar.append(el("span",null,"Faltam "+(R.q.length+R.w.length+1)+" · "+(it.retry?"Repetir "+it.rs+"/3":it.mode==="rev"?"Revisão":"●".repeat(w.h||0)+"○".repeat(3-(w.h||0)))),modeSel());
+ B.append(bar);
+ const c=el("div","card"),cw=cmp(w.es),nw=cw.split(" ").length;
+ if(!flipped){
+  if(fmode==="ouv"){c.append(el("div","big p","Escreva o que você ouviu"),el("div","hint","Toque em Ouvir para repetir"));if(!it.said){it.said=1;setTimeout(()=>say(w.es,0.9),200);}}
+  else c.append(el("div","big p",w.pt),el("div","hint","Escreva em "+T().pt+" · começa com “"+cw[0]+"” · "+(nw>1?nw+" palavras":cw.length+" letras")));
+ }else{
+  c.append(el("div",it.res?"cok":"wr",it.res?(it.acc?"Quase! Cuidado com os acentos.":"Certo!"):"Não foi dessa vez"),el("div","big",w.es));
+  if(it.ans)c.append(el("div","hint","Você escreveu: "+it.ans));
+  c.append(el("div",null,w.pt));
+  if(w.ex){const x=el("div","ex");x.append(el("div","r",w.ex),el("div","hint",w.ext||""));c.append(x);}
+ }
+ B.append(c);
+ const au=el("div","row");au.append(...audioBtns(w.es));B.append(au);
+ if(!flipped){
+  const inp=el("input");inp.type="text";inp.placeholder="Sua resposta";inp.autocomplete="off";inp.setAttribute("autocapitalize","off");inp.spellcheck=false;inp.style.marginTop="12px";
+  const chk=()=>{const a=inp.value;if(!a.trim())return;const ok1=cmp(a)===cw,ok2=!ok1&&noAcc(a)===noAcc(w.es);it.res=ok1||ok2;it.acc=ok2;it.ans=a.trim();flipped=true;drawFC();};
+  inp.onkeydown=e=>{if(e.key==="Enter")chk();};
+  const f=el("button","fl","Conferir");f.onclick=chk;
+  const act=el("div","act");act.append(f);B.append(inp,act);setTimeout(()=>inp.focus(),50);
+ }else{
+  const act=el("div","act"),n=el("button","fl","Continuar");n.onclick=()=>{it.said=0;ans(!!it.res);};act.append(n);B.append(act);
+ }
+}
+function drawFC(){
+ const B=$("fc");B.innerHTML="";
+ if(!R||!R.cur){
+  const t=today(),ws=Object.values(S.words).filter(w=>!w.col);
+  const rv=ws.filter(w=>w.learned&&w.due&&w.due<=t&&w.lr!==t).length,nw=Math.min(25,ws.filter(w=>!w.learned&&!(w.h>0)).length),cr=ws.filter(w=>!w.learned&&w.h>0).length;
+  if(R&&!R.cur)B.append(el("p","cok","Rodada concluída! Você passou por "+R.total+" cartas."));
+  if(!rv&&!nw&&!cr){B.append(el("p",null,"Nenhuma carta agora. Volte amanhã para as revisões."));return;}
+  B.append(el("p",null,"Próxima rodada: "+rv+" revisões, "+nw+" palavras novas e "+cr+" para reforçar."));
+  B.append(modeSel());const g=el("button","pri",R&&!R.cur?"Próxima rodada":"Começar rodada");g.onclick=buildRound;B.append(g);return;
+ }
+ const it=R.cur,w=S.words[it.id];w.st=1;
+ if(fmode!=="rec"){drawProd(B,it,w);return;}
+ const bar=el("div","bar");
+ bar.append(el("span",null,"Faltam "+(R.q.length+R.w.length+1)+" · "+(it.retry?"Repetir "+it.rs+"/3":it.mode==="rev"?"Revisão":"●".repeat(w.h||0)+"○".repeat(3-(w.h||0)))));
+ const d=el("button","link",dir==="tg"?"Mostrando: "+T().pt:"Mostrando: português");d.onclick=()=>{dir=dir==="tg"?"pt":"tg";flipped=false;drawFC();};
+ bar.append(modeSel(),d);B.append(bar);
+ const c=el("div","card");c.setAttribute("role","button");c.tabIndex=0;c.onclick=()=>{if(String(getSelection()).trim())return;flipped=!flipped;drawFC();};c.onkeydown=e=>{if(e.key==="Enter"){flipped=!flipped;drawFC();}};
+ if(!flipped){c.append(el("div","big"+(dir==="tg"?"":" p"),dir==="tg"?w.es:w.pt),el("div","hint","Toque para virar"));}
+ else{c.append(el("div","big",w.es));if(w.s)c.append(el("div","rd",w.s));c.append(el("div",null,w.pt));
+  if(w.ex){const x=el("div","ex");x.append(el("div","r",w.ex),el("div","hint",w.ext||""));c.append(x);}}
+ B.append(c);
+ const au=el("div","row");au.append(...audioBtns(w.es));B.append(au);
+ const a=el("div","act");
+ if(!flipped){const f=el("button","fl","Virar carta");f.onclick=()=>{flipped=true;drawFC();};a.append(f);}
+ else{const n=el("button","no","Errei"),o=el("button","ok","Acertei");n.onclick=()=>ans(false);o.onclick=()=>ans(true);a.append(n,o);}
+ B.append(a);
+}
+
+/* colinha */
+function rows(){
+ const q=nz($("q").value),tb=$("rows");tb.innerHTML="";
+ Object.values(S.words).sort((a,b)=>b.n-a.n).filter(w=>!q||nz(w.es+" "+w.pt).includes(q)).forEach(w=>{
+  const tr=el("tr"),a=el("td","r"),d=el("span","dot"+(w.learned?" m":""));
+  a.append(d,document.createTextNode(w.es));a.onclick=()=>say(w.es,0.85);
+  const f=el("td");f.append(el("div",null,w.ex||""),el("div","hint",w.ext||""));
+  tr.append(a,el("td",null,w.pt),f);tb.append(tr);
+ });
+}
+$("q").oninput=rows;
+
+/* progresso */
+let pv="me";
+function drawSeen(P){
+ const v=Object.values(S.seen).sort((a,b)=>b.n-a.n);
+ P.append(el("p","hint","São palavras que o Agom usou e que ainda não são essenciais nem foram digitadas por você. As essenciais vão direto para os flashcards quando o Agom as diz. Use uma destas numa frase e ela passa para o seu progresso."));
+ P.append(el("div",null,v.length+" palavras apareceram"));
+ const tb=el("table"),hd=el("tr");["Palavra","Tradução"].forEach(x=>hd.append(el("th",null,x)));tb.append(hd);
+ v.forEach(w=>{const r=el("tr"),a=el("td","r",w.es);a.onclick=()=>say(w.es,0.85);r.append(a,el("td",null,w.pt));tb.append(r);});
+ const wr=el("div","wrap");wr.append(tb);P.append(wr);
+}
+function drawErr(P){
+ P.append(el("p","hint","Seu caderno de erros: as correções do Agom, da mais recente para a mais antiga."));const wk=weakList().slice(0,5);if(wk.length)P.append(el("p","hint","O Agom está puxando estes pontos nas conversas: "+wk.join(" · ")));
+ if(!S.errs.length)P.append(el("p",null,"Nenhum erro por enquanto."));
+ S.errs.forEach(e=>{
+  const b=el("div","box"),p=e.d.split("-");
+  b.append(el("div","hint",p[2]+"/"+p[1]),el("div","wr",e.s),el("div","sent",e.f));
+  (e.items||(e.y?[{e:e.y}]:[])).forEach(it=>{const r=el("div","it");if(it.a||it.b){const h=el("div","ith");h.append(el("span","wr",it.a||""),document.createTextNode(" → "),el("span","rt",it.b||""));r.append(h);}r.append(el("div",null,it.e||""));b.append(r);});
+  P.append(b);
+ });
+}
+function drawProg(){
+ const P=$("prog");P.innerHTML="";const ws=Object.values(S.words).filter(w=>!w.col);
+ const sv=el("div","row");
+ [["me","Meu progresso"],["seen","Palavras que apareceram"],["err","Caderno de erros"]].forEach(x=>{const b=el("button","link",x[1]);if(pv===x[0])b.style.borderColor="var(--ac)";b.onclick=()=>{pv=x[0];drawProg();};sv.append(b);});
+ P.append(sv);
+ if(pv==="seen"){drawSeen(P);return;}
+ if(pv==="err"){drawErr(P);return;}
+ const L=ws.filter(w=>w.learned).length,ST=ws.filter(w=>!w.learned&&w.st).length,Q=ws.filter(w=>!w.learned&&!w.st).length;
+ const g=el("div","stats");g.style.marginTop="14px";
+ [[L,"aprendidas"],[ST,"estudando"],[Q,"na fila"]].forEach(x=>{const s=el("div","stat");s.append(el("b",null,x[0]),el("span","hint",x[1]));g.append(s);});
+ P.append(g);
+ P.append(el("div",null,"Meta: "+L+" de "+S.goal+" palavras aprendidas"));
+ const tr=el("div","track"),i=el("i");i.style.width=Math.min(100,L/S.goal*100)+"%";tr.append(i);P.append(tr);
+ const gi=el("input");gi.type="number";gi.min="10";gi.value=S.goal;gi.style.maxWidth="120px";
+ gi.onchange=()=>{S.goal=Math.max(10,parseInt(gi.value)||1000);save();drawProg();};
+ const gr=el("div","row");gr.append(el("span","hint","Mudar meta:"),gi);P.append(gr);
+ P.append(el("h2",null,"Dia a dia"));
+ const tb=el("table"),hd=el("tr");["Dia","Palavras novas","Aprendidas"].forEach(x=>hd.append(el("th",null,x)));tb.append(hd);
+ Object.keys(S.log).sort().reverse().slice(0,14).forEach(k=>{
+  const r=el("tr"),p=k.split("-");r.append(el("td",null,"Dia "+(diffDays(S.start,k)+1)+" ("+p[2]+"/"+p[1]+")"),el("td",null,S.log[k].seen),el("td",null,S.log[k].learned));tb.append(r);
+ });
+ const w=el("div","wrap");w.append(tb);P.append(w);
+ P.append(el("h2",null,"Data de início"));
+ const di=el("input");di.type="date";di.value=S.start;di.style.maxWidth="200px";
+ di.onchange=()=>{if(di.value){S.start=di.value;save();head();}};P.append(di);
+ P.append(el("h2",null,"Backup"));
+ P.append(el("p","hint","Cada idioma tem o seu próprio progresso, salvo só neste navegador. Gere o backup, copie o texto e guarde. Para restaurar, cole o texto e toque em Restaurar."));
+ const ta=el("textarea");ta.rows=4;P.append(ta);
+ const br=el("div","row"),gb=el("button","link","Gerar backup"),rb=el("button","link","Restaurar"),zb=el("button","link","Zerar este idioma"),bm=el("p","hint");
+ gb.onclick=()=>{ta.value=JSON.stringify(S);ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){}bm.textContent="Backup gerado. Copie o texto acima.";};
+ rb.onclick=()=>{try{const o=JSON.parse(ta.value);if(!o||!o.words||!o.start)throw 0;S=Object.assign(def(),o);save();bm.textContent="Backup restaurado.";head();drawProg();}catch(e){bm.textContent="Esse texto não parece um backup válido.";}};
+ let arm=false;
+ zb.onclick=()=>{if(!arm){arm=true;zb.textContent="Tem certeza? Toque de novo";setTimeout(()=>{arm=false;zb.textContent="Zerar este idioma";},4000);return;}S=def();R=null;seed();head();drawProg();};
+ br.append(gb,rb,zb);P.append(br,bm);
+}
+let dic=null,micOn=false;
+(()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+ let rec=null,done=[];const h={};
+ const state=v=>h.state&&h.state({state:v});
+ dic={onPartial:f=>h.part=f,onFinal:f=>h.fin=f,onState:f=>h.state=f,
+  start:({language})=>new Promise((ok,no)=>{
+   rec=new SR();rec.lang=language;rec.continuous=true;rec.interimResults=true;
+   rec.onstart=()=>{state("listening");ok();};
+   rec.onresult=e=>{let p="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)h.fin({text:" "+r[0].transcript.trim()});else p+=r[0].transcript;}h.part({text:p});};
+   rec.onerror=e=>{const c=/not-allowed|service-not-allowed/.test(e.error)?"not_granted":e.error==="language-not-supported"?"unavailable":e.error;no({code:c});if(c==="not_granted")$("msg").textContent="Você não liberou o microfone para o app.";};
+   rec.onend=()=>{state("idle");done.splice(0).forEach(f=>f());};
+   try{rec.start();}catch(e){no(e);}
+  }),
+  stop:()=>new Promise(ok=>{done.push(ok);rec.stop();})};
+ $("mic").hidden=false;
+ dic.onPartial(e=>{if(e.text)$("msg").textContent="Ouvindo: "+e.text;});
+ dic.onFinal(e=>{$("inp").value=($("inp").value+e.text).replace(/^\s+/,"");});
+ dic.onState(e=>{micOn=e.state==="listening";$("mic").textContent=micOn?"⏹ Parar e enviar":"🎤 Falar";if(e.state==="idle")$("msg").textContent="";});
+})();
+$("mic").onclick=()=>{
+ if(!dic)return;
+ if(micOn){dic.stop().then(()=>{const t=$("inp").value;if(t.trim())send(t,false,true);}).catch(()=>{});return;}
+ $("inp").value="";
+ dic.start({language:T().tts}).catch(e=>{$("msg").textContent=e&&e.code==="unavailable"?"Reconhecimento de voz indisponível neste idioma ou conta.":e&&e.code==="not_granted"?"Você não liberou o microfone para o app.":"Não consegui ouvir agora. Tente de novo.";});
+};
+$("light").onchange=()=>{S.light=$("light").checked;save();};
+let selT;const sb=$("selbtn");let selTxt="";
+function selUpd(){
+ const s=getSelection(),t=String(s).trim();
+ if(!t||t.length>120||!s.rangeCount){sb.hidden=true;return;}
+ const r=s.getRangeAt(0).getBoundingClientRect();
+ if(!r.width&&!r.height){sb.hidden=true;return;}
+ selTxt=t;sb.hidden=false;
+ sb.style.top=(r.top>60?r.top-48:r.bottom+10)+"px";
+ sb.style.left=Math.max(8,Math.min(innerWidth-170,r.left))+"px";
+}
+document.addEventListener("selectionchange",()=>{clearTimeout(selT);selT=setTimeout(selUpd,200);});
+const goSel=e=>{e.preventDefault();say(selTxt,0.8,curTab==="chat"?GEN():undefined);};
+sb.addEventListener("mousedown",goSel);sb.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});sb.addEventListener("touchend",goSel);
+load();head();drawChat();
+</script>
+</body>
+</html>
